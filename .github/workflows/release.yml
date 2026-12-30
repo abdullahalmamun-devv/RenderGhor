@@ -1,0 +1,17 @@
+name: release
+# Started by hand: Actions > release > Run workflow. Builds both downloads and publishes them with the sample project.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: 'Version', required: true, default: 'v1.0' }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: app/go.mod, cache-dependency-path: app/go.sum }
+      - run: ./build.sh && cp samples/Khataghor-render-test.zip dist/ && cd dist && shasum -a 256 *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - run: gh release create "$V" dist/*.zip dist/SHA256SUMS.txt --title "RenderGhor $V" --notes-file docs/release-notes.md --target "$GITHUB_SHA"
+        env: { V: '${{ inputs.version }}', GH_TOKEN: '${{ github.token }}' }

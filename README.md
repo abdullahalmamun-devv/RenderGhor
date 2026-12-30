@@ -31,7 +31,7 @@
 
 ### State of testing
 
-The Windows build has been run under Wine and the Linux build from start to finish. It has not yet been confirmed on an RTX card or on a Mac. Reports are welcome in the issues.
+Every change is tried on real Windows and macOS machines of GitHub: the engine is prepared, the sample project is rendered, stopped, continued and finished ([results](../../actions)). Those machines have no graphics card, so this proves everything except the graphics card itself. **RTX cards and Apple graphics are not confirmed yet.** Reports are welcome in the issues.
 
 ### What a project ZIP is
 
@@ -46,6 +46,7 @@ Needs Go. `./build.sh` writes both downloads to `dist/`. Signing the Mac app nee
 | `app/` | the app: window, setup, ZIP check, rendering. `plat_*.go` holds what differs between systems |
 | `app/ui/` | the window, one HTML file |
 | `app/lock/` | exact versions and hashes of everything the setup installs |
+| `samples/` | an invented project to try the app with |
 | `test/drive.py` | uses the real app like a person would, also in the automatic tests |
 
 The typeface Anek Bangla is under the SIL Open Font License (`app/ui/FONT-LICENSE.txt`).

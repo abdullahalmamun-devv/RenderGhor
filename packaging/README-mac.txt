@@ -1,7 +1,7 @@
 RenderGhor (Mac)
 
 যা লাগবে: Apple চিপ (M1 বা নতুন), macOS 13 বা নতুন, 10 GB খালি জায়গা, প্রথমবার ইন্টারনেট। Intel Mac-এ চলবে না।
-এই Mac সংস্করণ এখনো কোনো আসল Mac-এ পরীক্ষা করা হয়নি।
+macOS-এ প্রসেসর দিয়ে পরীক্ষা করা হয়েছে, Apple-এর গ্রাফিক্স চিপ দিয়ে এখনো না।
 
 ১. RenderGhor.app-কে Applications ফোল্ডারে নিন, তারপর ডাবল ক্লিক করুন।
 ২. macOS আটকালে: System Settings > Privacy & Security > নিচে "Open Anyway"। এরপর আবার খুলুন।
