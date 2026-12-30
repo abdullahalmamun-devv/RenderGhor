@@ -6,7 +6,7 @@ on:
 permissions: { contents: read }
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -19,7 +19,7 @@ jobs:
   # the real app on real systems: engine, 3D, drawing, film. These machines have no graphics card, so the processor does it
   try:
     needs: build
-    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, zip: RenderGhor-Windows.zip }, { os: macos-14, zip: RenderGhor-Mac.zip }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, zip: RenderGhor-Windows.zip }, { os: macos-latest, zip: RenderGhor-Mac.zip }] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults: { run: { shell: bash } }
