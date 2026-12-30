@@ -1,0 +1,40 @@
+name: build and test
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: app/go.mod, cache-dependency-path: app/go.sum }
+      - run: cd app && GOOS=windows GOARCH=amd64 go vet . && GOOS=darwin GOARCH=arm64 go vet .
+      - run: ./build.sh
+      - run: codesign --verify --strict --verbose=2 dist/mac/RenderGhor/RenderGhor.app
+      - uses: actions/upload-artifact@v4
+        with: { name: downloads, path: 'dist/*.zip' }
+  # the real app on real systems: engine, 3D, drawing, film. These machines have no graphics card, so the processor does it
+  try:
+    needs: build
+    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, zip: RenderGhor-Windows.zip }, { os: macos-14, zip: RenderGhor-Mac.zip }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v4
+        with: { name: downloads, path: dl }
+      - run: mkdir unpacked && unzip -q "dl/${{ matrix.zip }}" -d unpacked
+        name: unpack
+      - run: curl -fsSL -o sample.zip "https://github.com/${{ github.repository }}/releases/download/sample/Khataghor-render-test.zip"
+        name: sample project
+      - run: python test/drive.py "$(find unpacked -name 'RenderGhor.exe' -o -path '*MacOS/RenderGhor' | head -1)" sample.zip preview
+        name: prepare, render, stop, go on, finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'film-${{ matrix.os }}', path: result/, if-no-files-found: ignore }

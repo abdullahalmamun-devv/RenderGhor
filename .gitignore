@@ -1,0 +1,5 @@
+/dist/
+__pycache__/
+*.part
+.DS_Store
+/result/

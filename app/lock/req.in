@@ -1,0 +1,11 @@
+bpy==5.3.1
+numpy==2.5.5
+opencv-python-headless==5.0.0.93
+openexr==3.5.5
+uharfbuzz==0.57.0
+fonttools==4.67.0
+brotli==1.2.1
+playwright==1.63.0
+imageio-ffmpeg==0.6.0
+scipy==1.18.1
+shapely==2.2.0
