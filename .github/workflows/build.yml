@@ -4,6 +4,7 @@ on:
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }
+concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
 jobs:
   build:
     runs-on: macos-latest
@@ -29,7 +30,7 @@ jobs:
         with: { python-version: '3.13' }
       - uses: actions/download-artifact@v4
         with: { name: downloads, path: dl }
-      - run: mkdir unpacked && unzip -q "dl/${{ matrix.zip }}" -d unpacked
+      - run: mkdir unpacked && { command -v unzip >/dev/null && unzip -q "dl/${{ matrix.zip }}" -d unpacked || python -m zipfile -e "dl/${{ matrix.zip }}" unpacked; }
         name: unpack
       - run: python test/drive.py "$(find unpacked -name 'RenderGhor.exe' -o -path '*MacOS/RenderGhor' | head -1)" samples/Khataghor-render-test.zip preview
         name: prepare, render, stop, go on, finish
