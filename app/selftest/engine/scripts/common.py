@@ -87,7 +87,7 @@ def serve(root='.'):
 class Page:
     def __init__(s, variant=None, root='.', spy=''):
         from playwright.sync_api import sync_playwright
-        s.p = sync_playwright().start(); s.b = s.p.chromium.launch(executable_path=chrome(), args=['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--hide-scrollbars', '--disable-lcd-text', '--force-color-profile=srgb'])
+        s.p = sync_playwright().start(); s.b = s.p.chromium.launch(executable_path=chrome(), args=['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--hide-scrollbars', '--disable-lcd-text', '--force-color-profile=srgb', '--disable-accelerated-2d-canvas'])
         W, H = brief()['size']; s.g = s.b.new_page(viewport=dict(width=W, height=H)); s.g.set_default_timeout(300000); s.err = []
         s.g.on('pageerror', lambda e: s.err.append(str(getattr(e, 'stack', '') or e)[:600])); s.g.on('console', lambda m: s.err.append(m.text) if m.type == 'error' and 'Failed to load' not in m.text else None); s.g.on('response', lambda r: s.err.append(f'{r.status} {r.url}') if r.status >= 400 and 'favicon' not in r.url else None)
         s.g.add_init_script(f'window.VARIANT={json.dumps(variant)};'+spy); s.g.goto(serve(root)+'/web/film.html')
