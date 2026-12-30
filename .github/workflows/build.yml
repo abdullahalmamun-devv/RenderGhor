@@ -31,9 +31,7 @@ jobs:
         with: { name: downloads, path: dl }
       - run: mkdir unpacked && unzip -q "dl/${{ matrix.zip }}" -d unpacked
         name: unpack
-      - run: curl -fsSL -o sample.zip "https://github.com/${{ github.repository }}/releases/download/sample/Khataghor-render-test.zip"
-        name: sample project
-      - run: python test/drive.py "$(find unpacked -name 'RenderGhor.exe' -o -path '*MacOS/RenderGhor' | head -1)" sample.zip preview
+      - run: python test/drive.py "$(find unpacked -name 'RenderGhor.exe' -o -path '*MacOS/RenderGhor' | head -1)" samples/Khataghor-render-test.zip preview
         name: prepare, render, stop, go on, finish
       - uses: actions/upload-artifact@v4
         if: always()
